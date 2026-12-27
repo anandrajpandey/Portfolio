@@ -3,113 +3,254 @@
 @tailwind utilities;
 
 :root {
+  --studio-black: #0a0a0b;
+  --studio-recessed: #0e0e12;
+  --studio-surface: #111115;
+  --studio-paper: #f2f1ec;
+  --studio-muted: #8a8a94;
+  --studio-accent: #ff4d00;
+  --studio-amber: #ff8c42;
+  --studio-volt: #c8ff2e;
   color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--studio-black);
 }
 
 body {
-  font-family: var(--font-body), sans-serif;
-  background:
-    radial-gradient(circle at top, rgba(14, 165, 233, 0.14), transparent 24%),
-    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 20%),
-    linear-gradient(180deg, #020617 0%, #020817 38%, #020617 100%);
-  min-height: 100vh;
-  overflow-x: hidden;
+  background-color: var(--studio-black);
+  color: var(--studio-paper);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading), sans-serif;
-}
-
-::selection {
-  background: rgba(56, 189, 248, 0.3);
-  color: #f8fafc;
-}
-
+/* Subtle architectural scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: #0a0a0b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.85), rgba(34, 211, 238, 0.85));
+  background: #282830;
   border-radius: 999px;
 }
 
+::-webkit-scrollbar-thumb:hover {
+  background: #ff4d00;
+}
+
 @layer base {
-  * {
-    @apply border-white/10;
+  :focus-visible {
+    outline: 2px solid #ff4d00;
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  .panel {
-    @apply border-0 bg-transparent shadow-none backdrop-blur-none rounded-none;
+  .studio-container {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14;
   }
 
-  .section-shell {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0E0E12]/90 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2F1EC]/75;
   }
 
-  .section-title {
-    @apply text-3xl font-semibold tracking-tight text-white sm:text-4xl;
-  }
-
-  .section-copy {
-    @apply max-w-2xl text-sm leading-7 text-slate-300 sm:text-base;
-  }
-
-  .tag {
-    @apply inline-flex items-center rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-200;
-  }
-
-  .cloud-deco {
-    position: absolute;
-    z-index: 1;
-    background: url("/cloud-1.png") no-repeat center;
-    background-size: contain;
-    opacity: 0.24;
-    pointer-events: none;
-    will-change: transform;
+  .obsidian-glass {
+    background-color: rgba(17, 17, 21, 0.72);
+    border: 1px solid rgba(242, 241, 236, 0.09);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    background: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 35%, #22d3ee 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+/* ========================================================
+   CURSOR-REACTIVE WARM SPOTLIGHT SHEEN (ZERO RE-RENDERS)
+   ======================================================== */
+.spotlight-surface {
+  position: relative;
+  background-color: rgba(17, 17, 21, 0.72);
+  border: 1px solid rgba(242, 241, 236, 0.09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes cloud-float-slow {
+.spotlight-surface:hover {
+  border-color: rgba(255, 77, 0, 0.35);
+}
+
+.spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, -200px) var(--spot-y, -200px),
+    rgba(255, 77, 0, 0.13),
+    rgba(255, 140, 66, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
+/* ========================================================
+   ATMOSPHERIC FILM GRAIN & SLOW MIST DRIFT
+   ======================================================== */
+.ambient-film-grain {
+  background-image: radial-gradient(
+    rgba(242, 241, 236, 0.055) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 4px 4px;
+}
+
+@keyframes mist-drift-a {
   0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes mist-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 20px, 0) scale(1.05);
+  }
+}
+
+.animate-mist-a {
+  animation: mist-drift-a 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-mist-b {
+  animation: mist-drift-b 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ========================================================
+   DUAL-TRACK KINETIC MARQUEE WITH HORIZONTAL EDGE MASK
+   ======================================================== */
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
   100% {
     transform: translate3d(0, 0, 0);
   }
-  50% {
-    transform: translate3d(18px, -10px, 0);
-  }
 }
 
-@keyframes cloud-float-reverse {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
+.animate-marquee-left {
+  animation: marquee-left 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* ========================================================
+   ROLLING TEXT MICRO-INTERACTION
+   ======================================================== */
+.rolling-link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.rolling-link-inner {
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rolling-link-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .rolling-link-inner,
+.rolling-link:hover .rolling-link-inner {
+  transform: translateY(-100%);
+}
+
+.group:hover .rolling-link-clone,
+.rolling-link:hover .rolling-link-clone {
+  transform: translateY(-100%);
+}
+
+/* ========================================================
+   REDUCED MOTION SUPPORT
+   ======================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: translate3d(-16px, 12px, 0);
+
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-mist-a,
+  .animate-mist-b {
+    animation: none !important;
+  }
+
+  .rolling-link-inner,
+  .rolling-link-clone,
+  .spotlight-surface {
+    transition: none !important;
   }
 }
