@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
-import { getProjectBySlug, projects } from "@/lib/data/projects";
+import { projects } from "@/lib/data/projects";
+import { getPortfolioContent } from "@/lib/cms/storage";
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
 import { AmbientAtmosphere } from "@/components/motion/ambient-atmosphere";
+
+export const revalidate = 60;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -16,7 +20,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const content = await getPortfolioContent();
+  const project = content.projects.find((p) => p.slug === slug);
   if (!project) return { title: "Project Not Found" };
 
   return {
@@ -31,7 +36,8 @@ export default async function ProjectCaseStudyPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const content = await getPortfolioContent();
+  const project = content.projects.find((p) => p.slug === slug);
 
   if (!project) {
     notFound();

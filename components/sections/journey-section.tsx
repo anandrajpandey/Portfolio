@@ -4,12 +4,22 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { journeyEntries } from "@/lib/data/journey";
+import {
+  journeyEntries as defaultJourneyEntries,
+  type JourneyEntry,
+} from "@/lib/data/journey";
 import { ParticleTitle } from "@/components/motion/particle-title";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { Magnetic } from "@/components/motion/magnetic";
 
-export function JourneySection() {
+interface JourneySectionProps {
+  entriesData?: JourneyEntry[];
+}
+
+export function JourneySection({
+  entriesData = defaultJourneyEntries,
+}: JourneySectionProps) {
+  const journeyEntries = entriesData;
   const railRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: railRef,

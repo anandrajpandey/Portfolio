@@ -2,12 +2,20 @@
 
 import { useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
-import { profile } from "@/lib/data/profile";
+import { profile as defaultProfile } from "@/lib/data/profile";
+import type { ProfileData } from "@/lib/cms/types";
 import { ParticleTitle } from "@/components/motion/particle-title";
 import { Magnetic } from "@/components/motion/magnetic";
 import { RollingText } from "@/components/motion/rolling-text";
 
-export function ContactFooter() {
+interface ContactFooterProps {
+  profileData?: ProfileData;
+}
+
+export function ContactFooter({
+  profileData = defaultProfile,
+}: ContactFooterProps) {
+  const profile = profileData;
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {

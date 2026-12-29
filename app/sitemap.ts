@@ -1,15 +1,20 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/lib/data/projects";
+import { getPortfolioContent } from "@/lib/cms/storage";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 60;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://anandrajpandey.netlify.app";
+  const content = await getPortfolioContent();
 
-  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
+  const projectRoutes: MetadataRoute.Sitemap = content.projects.map(
+    (project) => ({
+      url: `${baseUrl}/projects/${project.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }),
+  );
 
   return [
     {

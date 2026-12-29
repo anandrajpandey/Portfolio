@@ -1,9 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { workshopCategories } from "@/lib/data/workshop";
+import {
+  workshopCategories as defaultWorkshopCategories,
+  type WorkshopCategory,
+} from "@/lib/data/workshop";
 import { ParticleTitle } from "@/components/motion/particle-title";
 import { ParticlePusher } from "@/components/motion/particle-pusher";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
@@ -12,10 +15,19 @@ import { Magnetic } from "@/components/motion/magnetic";
 const SCROLL_SPEED_PX_PER_SEC = 82;
 const RAIL_CYCLE_SPEED = 0.14; // Smooth left->right->left traversal speed for block + particle man
 
-// Duplicate the 6 categories so the slider loops seamlessly forward (Databases -> Cloud -> ...)
-const LOOPED_CATEGORIES = [...workshopCategories, ...workshopCategories];
+interface StackSectionProps {
+  categoriesData?: WorkshopCategory[];
+}
 
-export function StackSection() {
+export function StackSection({
+  categoriesData = defaultWorkshopCategories,
+}: StackSectionProps) {
+  const workshopCategories =
+    categoriesData.length > 0 ? categoriesData : defaultWorkshopCategories;
+  const loopedCategories = useMemo(
+    () => [...workshopCategories, ...workshopCategories],
+    [workshopCategories],
+  );
   const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
@@ -46,15 +58,15 @@ export function StackSection() {
     role: string;
     category: string;
   }>({
-    name: workshopCategories[0].items[0].name,
-    role: workshopCategories[0].items[0].role,
-    category: workshopCategories[0].name,
+    name: workshopCategories[0]?.items[0]?.name ?? "",
+    role: workshopCategories[0]?.items[0]?.role ?? "",
+    category: workshopCategories[0]?.name ?? "",
   });
 
   const isPaused = isTabsHovered || isTrackHovered || isDragging;
   const isCycling = isInView && !isPaused;
 
-  // Measure the exact width of one full 6-card set for seamless infinite forward wrap
+  // Measure the exact width of one full category set for seamless infinite forward wrap
   const getLoopSetWidth = useCallback((): number => {
     const first = slideRefs.current[0];
     const secondSetFirst = slideRefs.current[workshopCategories.length];
@@ -62,7 +74,7 @@ export function StackSection() {
       return secondSetFirst.offsetLeft - first.offsetLeft;
     }
     return 0;
-  }, []);
+  }, [workshopCategories.length]);
 
   // Update the glowing rail block + Particle Man transform (0..1)
   const applyRailTransform = useCallback((pct: number) => {
@@ -99,7 +111,7 @@ export function StackSection() {
       activeIndexRef.current = closestIdx;
       setActiveIndex(closestIdx);
     }
-  }, []);
+  }, [workshopCategories.length]);
 
   // Only run continuous loop while #stack is visible in viewport
   useEffect(() => {
@@ -223,7 +235,7 @@ export function StackSection() {
         });
       }
     },
-    [applyRailTransform],
+    [applyRailTransform, workshopCategories],
   );
 
   // Desktop drag-to-slide with seamless loop wrapping
@@ -410,7 +422,7 @@ export function StackSection() {
             isDragging ? "cursor-grabbing select-none" : "cursor-grab"
           }`}
         >
-          {LOOPED_CATEGORIES.map((category, rawIdx) => {
+          {loopedCategories.map((category, rawIdx) => {
             const logicalIdx = rawIdx % workshopCategories.length;
             const isCurrent = activeIndex === logicalIdx;
 
@@ -547,8 +559,11 @@ export function StackSection() {
           </div>
 
           <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-studio-muted">
-            <span>CLOUD</span>
-            <span>DATABASES</span>
+            <span>{workshopCategories[0]?.name ?? "CLOUD"}</span>
+            <span>
+              {workshopCategories[workshopCategories.length - 1]?.name ??
+                "DATABASES"}
+            </span>
           </div>
         </div>
       </div>

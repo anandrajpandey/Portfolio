@@ -1,6 +1,19 @@
-import { marqueeItemsBottom, marqueeItemsTop } from "@/lib/data/profile";
+import {
+  marqueeItemsBottom as defaultMarqueeBottom,
+  marqueeItemsTop as defaultMarqueeTop,
+} from "@/lib/data/profile";
 
-export function KineticMarquee() {
+interface KineticMarqueeProps {
+  itemsTop?: string[];
+  itemsBottom?: string[];
+}
+
+export function KineticMarquee({
+  itemsTop = defaultMarqueeTop,
+  itemsBottom = defaultMarqueeBottom,
+}: KineticMarqueeProps) {
+  const marqueeItemsTop = itemsTop;
+  const marqueeItemsBottom = itemsBottom;
   return (
     <div
       aria-hidden="true"

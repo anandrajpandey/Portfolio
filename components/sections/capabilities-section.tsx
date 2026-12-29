@@ -3,12 +3,24 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import { capabilities } from "@/lib/data/profile";
+import {
+  capabilities as defaultCapabilities,
+  type CapabilityItem,
+} from "@/lib/data/profile";
 import { ParticleTitle } from "@/components/motion/particle-title";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 
-export function CapabilitiesSection() {
-  const [openId, setOpenId] = useState<string>(capabilities[0].id);
+interface CapabilitiesSectionProps {
+  capabilitiesData?: CapabilityItem[];
+  projectCount?: number;
+}
+
+export function CapabilitiesSection({
+  capabilitiesData = defaultCapabilities,
+  projectCount = 5,
+}: CapabilitiesSectionProps) {
+  const capabilities = capabilitiesData;
+  const [openId, setOpenId] = useState<string>(capabilities[0]?.id ?? "");
 
   return (
     <section
@@ -59,7 +71,7 @@ export function CapabilitiesSection() {
                 </div>
                 <div className="rounded-2xl border border-white/[0.08] bg-[#111115]/70 p-4 backdrop-blur-md">
                   <p className="font-display text-3xl font-semibold text-studio-paper">
-                    05+
+                    {String(projectCount).padStart(2, "0")}+
                   </p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-studio-muted">
                     Cloud &amp; Security Builds

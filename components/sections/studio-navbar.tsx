@@ -3,11 +3,26 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { navItems, profile } from "@/lib/data/profile";
+import {
+  navItems as defaultNavItems,
+  profile as defaultProfile,
+  type NavItem,
+} from "@/lib/data/profile";
+import type { ProfileData } from "@/lib/cms/types";
 import { Magnetic } from "@/components/motion/magnetic";
 import { RollingText } from "@/components/motion/rolling-text";
 
-export function StudioNavbar() {
+interface StudioNavbarProps {
+  profileData?: ProfileData;
+  navItemsData?: NavItem[];
+}
+
+export function StudioNavbar({
+  profileData = defaultProfile,
+  navItemsData = defaultNavItems,
+}: StudioNavbarProps) {
+  const profile = profileData;
+  const navItems = navItemsData;
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [istTime, setIstTime] = useState("");

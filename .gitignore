@@ -48,3 +48,6 @@ Thumbs.db
 
 # Misc
 coverage/
+
+# Local CMS fallback storage (AWS S3 used in production)
+/data/

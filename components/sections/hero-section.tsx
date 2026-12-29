@@ -3,13 +3,23 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { profile } from "@/lib/data/profile";
+import { profile as defaultProfile } from "@/lib/data/profile";
+import type { ProfileData } from "@/lib/cms/types";
 import { HeroWebGLScene } from "@/components/hero/hero-webgl-scene";
 import { Magnetic } from "@/components/motion/magnetic";
 import { RollingText } from "@/components/motion/rolling-text";
 import { SplitReveal } from "@/components/motion/split-reveal";
 
-export function HeroSection() {
+interface HeroSectionProps {
+  profileData?: ProfileData;
+  projectCount?: number;
+}
+
+export function HeroSection({
+  profileData = defaultProfile,
+  projectCount = 5,
+}: HeroSectionProps) {
+  const profile = profileData;
   const sectionRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -153,7 +163,9 @@ export function HeroSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 md:justify-center">
-            <span className="whitespace-nowrap">05 CASE STUDIES</span>
+            <span className="whitespace-nowrap">
+              {String(projectCount).padStart(2, "0")} CASE STUDIES
+            </span>
             <span className="text-white/25">·</span>
             <span>AWS</span>
             <span className="text-white/25">·</span>

@@ -1,3 +1,4 @@
+import { getPortfolioContent } from "@/lib/cms/storage";
 import { Preloader } from "@/components/motion/preloader";
 import { StudioCursor } from "@/components/motion/studio-cursor";
 import { ScrollProgressHud } from "@/components/motion/scroll-progress-hud";
@@ -12,30 +13,46 @@ import { StackSection } from "@/components/sections/stack-section";
 import { JourneySection } from "@/components/sections/journey-section";
 import { ContactFooter } from "@/components/sections/contact-footer";
 
-export default function HomePage() {
+export const revalidate = 60;
+
+export default async function HomePage() {
+  const content = await getPortfolioContent();
+
   return (
     <div className="relative min-h-screen bg-[#0A0A0B] text-studio-paper">
       <Preloader />
       <StudioCursor />
-      <StudioNavbar />
+      <StudioNavbar
+        profileData={content.profile}
+        navItemsData={content.navItems}
+      />
 
       <main id="main-content">
-        <HeroSection />
+        <HeroSection
+          profileData={content.profile}
+          projectCount={content.projects.length}
+        />
 
         {/* Continuous Uniform Dark Atmospheric Flow below the Hero */}
         <div className="relative overflow-x-clip bg-[#0A0A0B]">
           <AmbientAtmosphere />
 
-          <KineticMarquee />
-          <WorkShowcase />
+          <KineticMarquee
+            itemsTop={content.marqueeItemsTop}
+            itemsBottom={content.marqueeItemsBottom}
+          />
+          <WorkShowcase projectsData={content.projects} />
           <SectionDivider />
-          <CapabilitiesSection />
+          <CapabilitiesSection
+            capabilitiesData={content.capabilities}
+            projectCount={content.projects.length}
+          />
           <SectionDivider />
-          <StackSection />
+          <StackSection categoriesData={content.workshopCategories} />
           <SectionDivider />
-          <JourneySection />
+          <JourneySection entriesData={content.journeyEntries} />
           <SectionDivider />
-          <ContactFooter />
+          <ContactFooter profileData={content.profile} />
         </div>
       </main>
 

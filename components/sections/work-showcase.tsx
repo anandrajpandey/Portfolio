@@ -8,13 +8,23 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Github, LayoutGrid, List } from "lucide-react";
-import { projects, type ProjectCaseStudy } from "@/lib/data/projects";
+import {
+  projects as defaultProjects,
+  type ProjectCaseStudy,
+} from "@/lib/data/projects";
 import { ParticleTitle } from "@/components/motion/particle-title";
 import { SpotlightCard } from "@/components/motion/spotlight-card";
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
 import { CaseStudyDrawer } from "@/components/projects/case-study-drawer";
 
-export function WorkShowcase() {
+interface WorkShowcaseProps {
+  projectsData?: ProjectCaseStudy[];
+}
+
+export function WorkShowcase({
+  projectsData = defaultProjects,
+}: WorkShowcaseProps) {
+  const projects = projectsData;
   const [viewMode, setViewMode] = useState<"index" | "grid">("index");
   const [hoveredProject, setHoveredProject] = useState<ProjectCaseStudy | null>(
     null,
