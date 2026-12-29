@@ -9,6 +9,7 @@ frontend:
         - pnpm install --frozen-lockfile
     build:
       commands:
+        - env | grep -E '^(ADMIN_|PORTFOLIO_)=' > .env.production || true
         - pnpm run build
   artifacts:
     baseDirectory: .next
