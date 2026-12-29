@@ -47,8 +47,6 @@ const TABS: Array<{ id: AdminTab; label: string; icon: typeof FileUp }> = [
 export function AdminDashboard() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
-  const [authConfigured, setAuthConfigured] = useState(true);
-  const [usingDevDefault, setUsingDevDefault] = useState(false);
   const [storage, setStorage] = useState<StorageStatus>({ mode: "local" });
 
   const [password, setPassword] = useState("");
@@ -101,14 +99,10 @@ export function AdminDashboard() {
         const res = await fetch("/api/admin/session", { cache: "no-store" });
         const data = (await res.json()) as {
           authenticated: boolean;
-          authConfigured: boolean;
-          usingDevDefaultPassword: boolean;
-          storage: StorageStatus;
+          storage?: StorageStatus;
         };
         if (!active) return;
-        setAuthConfigured(data.authConfigured);
-        setUsingDevDefault(data.usingDevDefaultPassword);
-        setStorage(data.storage);
+        if (data.storage) setStorage(data.storage);
         setAuthenticated(data.authenticated);
         if (data.authenticated) {
           await loadContent();
@@ -252,11 +246,11 @@ export function AdminDashboard() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_0%,rgba(255,77,0,0.14),transparent_70%)]"
         />
 
-        <div className="relative z-10 w-full max-w-md rounded-3xl border border-white/10 bg-[#111115]/95 p-8 shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
+        <div className="relative z-10 w-full max-w-sm rounded-3xl border border-white/10 bg-[#111115]/95 p-8 shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
           <div className="flex items-center justify-between border-b border-white/10 pb-5">
             <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-studio-paper">
-              <span className="h-2 w-2 rounded-full bg-studio-accent" />
-              <span>ADMIN STUDIO</span>
+              <Lock className="h-3.5 w-3.5 text-studio-accent" />
+              <span>ADMIN</span>
             </div>
             <Link
               href="/"
@@ -265,34 +259,6 @@ export function AdminDashboard() {
               ← Portfolio
             </Link>
           </div>
-
-          <div className="mt-6">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-studio-accent/35 bg-studio-accent/10 text-studio-accent">
-              <Lock className="h-5 w-5" />
-            </div>
-            <h1 className="mt-4 font-display text-2xl font-semibold tracking-tight text-studio-paper">
-              Sign in to manage portfolio
-            </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-studio-muted">
-              Update your resume PDF, profile, projects, tech stack,
-              capabilities, and timeline without touching code.
-            </p>
-          </div>
-
-          {!authConfigured ? (
-            <div className="mt-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 font-mono text-xs leading-relaxed text-amber-200">
-              <code>ADMIN_PASSWORD</code> is not set in your production
-              environment variables yet. Add <code>ADMIN_PASSWORD</code> in AWS
-              Amplify Console → Environment variables and redeploy.
-            </div>
-          ) : null}
-
-          {usingDevDefault ? (
-            <div className="mt-5 rounded-2xl border border-white/10 bg-[#0A0A0B] p-3.5 font-mono text-[11px] leading-relaxed text-studio-muted">
-              Local dev mode: <code>ADMIN_PASSWORD</code> is not set, so default
-              dev password is <span className="text-studio-accent">admin123</span>.
-            </div>
-          ) : null}
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <label className="block space-y-2">
@@ -319,29 +285,12 @@ export function AdminDashboard() {
 
             <button
               type="submit"
-              disabled={loggingIn || !authConfigured}
+              disabled={loggingIn}
               className="w-full rounded-full bg-studio-paper px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0B] transition-colors hover:bg-studio-accent hover:text-white disabled:opacity-50"
             >
-              {loggingIn ? "Signing In..." : "Unlock Admin Studio"}
+              {loggingIn ? "Signing In..." : "Sign In"}
             </button>
           </form>
-
-          <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-studio-muted">
-            <span className="inline-flex items-center gap-1.5">
-              {storage.mode === "s3" ? (
-                <>
-                  <Cloud className="h-3.5 w-3.5 text-studio-volt" />
-                  AWS S3 ({storage.bucket})
-                </>
-              ) : (
-                <>
-                  <HardDrive className="h-3.5 w-3.5 text-studio-amber" />
-                  Local Disk Fallback
-                </>
-              )}
-            </span>
-            <span>HttpOnly Session</span>
-          </div>
         </div>
       </div>
     );
