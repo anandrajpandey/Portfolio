@@ -6,7 +6,6 @@ interface SpotlightCardProps {
   children: ReactNode;
   className?: string;
   onClick?: () => void;
-  "data-cursor"?: string;
   as?: "div" | "article";
 }
 
@@ -18,7 +17,6 @@ export function SpotlightCard({
   children,
   className = "",
   onClick,
-  "data-cursor": dataCursor,
   as: Tag = "div",
 }: SpotlightCardProps) {
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
@@ -32,7 +30,6 @@ export function SpotlightCard({
     <Tag
       onMouseMove={handleMouseMove}
       onClick={onClick}
-      data-cursor={dataCursor}
       className={`spotlight-surface ${className}`}
     >
       {children}

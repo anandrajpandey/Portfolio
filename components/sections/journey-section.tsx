@@ -127,7 +127,6 @@ export function JourneySection({
                         href={certification.verificationUrl}
                         target="_blank"
                         rel="noreferrer"
-                        data-cursor="VERIFY ↗"
                         className="inline-flex items-center gap-2 rounded-full bg-studio-paper px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0B] transition-colors hover:bg-studio-accent hover:text-white"
                       >
                         {certification.verificationLabel ?? "Verify on Credly"}

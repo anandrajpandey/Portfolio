@@ -67,7 +67,6 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
               <div className="flex items-center gap-2.5">
                 <Link
                   href={`/projects/${project.slug}`}
-                  data-cursor="OPEN ↗"
                   className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-[#0E0E12] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-studio-paper transition-colors hover:border-studio-accent hover:text-studio-accent sm:inline-flex"
                 >
                   Full Page
@@ -110,7 +109,6 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                     href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    data-cursor="OPEN ↗"
                     className="inline-flex items-center gap-2 rounded-full bg-studio-paper px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0B] transition-colors hover:bg-studio-accent hover:text-white"
                   >
                     <Github className="h-3.5 w-3.5" />
@@ -121,7 +119,6 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                       href={project.live}
                       target="_blank"
                       rel="noreferrer"
-                      data-cursor="LIVE ↗"
                       className="inline-flex items-center gap-2 rounded-full border border-studio-accent/60 bg-studio-accent/15 px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-studio-amber transition-colors hover:bg-studio-accent hover:text-white"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />

@@ -155,7 +155,6 @@ export function WorkShowcase({
                   }}
                   onMouseEnter={() => setHoveredProject(project)}
                   onClick={() => setSelectedProject(project)}
-                  data-cursor="VIEW CASE"
                   className="group relative cursor-pointer overflow-hidden py-8 transition-colors duration-500 sm:py-10"
                 >
                   {/* Warm Amber-to-Obsidian Atmospheric Hover Wash */}
@@ -223,7 +222,6 @@ export function WorkShowcase({
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`${project.title} GitHub`}
-                          data-cursor="CODE ↗"
                           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0E0E12] text-studio-paper/80 transition-colors hover:border-studio-accent hover:bg-studio-accent hover:text-white"
                         >
                           <Github className="h-4 w-4" />
@@ -234,7 +232,6 @@ export function WorkShowcase({
                             target="_blank"
                             rel="noreferrer"
                             aria-label={`${project.title} live demo`}
-                            data-cursor="LIVE ↗"
                             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-studio-accent/50 bg-studio-accent/15 text-studio-accent transition-colors hover:bg-studio-accent hover:text-white"
                           >
                             <ExternalLink className="h-4 w-4" />
@@ -308,7 +305,6 @@ export function WorkShowcase({
                 <SpotlightCard
                   as="article"
                   onClick={() => setSelectedProject(project)}
-                  data-cursor="VIEW CASE"
                   className="group flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl hover:-translate-y-1"
                 >
                   <div className="overflow-hidden border-b border-white/[0.08] bg-[#0A0A0B]/90">

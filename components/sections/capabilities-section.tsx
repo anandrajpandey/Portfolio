@@ -97,7 +97,6 @@ export function CapabilitiesSection({
                     type="button"
                     onClick={() => setOpenId(isOpen ? "" : cap.id)}
                     aria-expanded={isOpen}
-                    data-cursor={isOpen ? "CLOSE" : "EXPAND"}
                     className="group relative z-10 flex w-full items-center justify-between gap-4 px-6 py-6 text-left sm:px-8 sm:py-7"
                   >
                     <div className="flex items-baseline gap-5">

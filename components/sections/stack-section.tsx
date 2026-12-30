@@ -417,7 +417,6 @@ export function StackSection({
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerLeave={endDrag}
-          data-cursor={isDragging ? "DRAGGING" : "DRAG ↔"}
           className={`flex gap-6 overflow-x-auto px-5 pb-6 pt-2 sm:px-8 lg:px-14 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
             isDragging ? "cursor-grabbing select-none" : "cursor-grab"
           }`}

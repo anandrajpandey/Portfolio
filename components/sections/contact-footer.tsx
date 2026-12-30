@@ -64,7 +64,6 @@ export function ContactFooter({
             <button
               type="button"
               onClick={handleCopy}
-              data-cursor={copied ? "COPIED ✓" : "COPY"}
               className={`group inline-flex items-center gap-4 rounded-full border px-7 py-5 text-left backdrop-blur-md transition-colors duration-300 ${
                 copied
                   ? "border-studio-volt/60 bg-studio-volt/10 text-studio-volt"
@@ -91,7 +90,6 @@ export function ContactFooter({
           <Magnetic strength={0.22}>
             <a
               href={`mailto:${profile.email}`}
-              data-cursor="MAIL ↗"
               className="group inline-flex items-center gap-2.5 rounded-full bg-studio-paper px-7 py-5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0B] transition-colors hover:bg-studio-accent hover:text-white"
             >
               <RollingText text="Open Mail Client" />
@@ -118,7 +116,6 @@ export function ContactFooter({
                 href={profile.github}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="OPEN ↗"
                 className="group inline-flex items-center gap-1.5 font-display text-lg text-studio-paper transition-colors hover:text-studio-accent"
               >
                 <RollingText text="GitHub" />
@@ -128,7 +125,6 @@ export function ContactFooter({
                 href={profile.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="OPEN ↗"
                 className="group inline-flex items-center gap-1.5 font-display text-lg text-studio-paper transition-colors hover:text-studio-accent"
               >
                 <RollingText text="LinkedIn" />
@@ -152,7 +148,6 @@ export function ContactFooter({
                 href={profile.resume}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="PDF ↗"
                 className="group inline-flex items-center gap-1.5 font-display text-lg text-studio-accent"
               >
                 <RollingText text="Download Resume" />
@@ -178,7 +173,6 @@ export function ContactFooter({
               <a
                 href="#top"
                 aria-label="Back to top"
-                data-cursor="TOP ↑"
                 className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#111115]/80 text-studio-paper backdrop-blur-md transition-colors hover:border-studio-accent hover:bg-studio-accent hover:text-white"
               >
                 <ArrowUp className="h-5 w-5" />

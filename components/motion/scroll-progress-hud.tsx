@@ -66,7 +66,6 @@ export function ScrollProgressHud() {
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll back to top"
-          data-cursor="TOP ↑"
           className="group fixed bottom-6 left-6 z-40 hidden items-center gap-2.5 rounded-full border border-white/15 bg-[#111115]/85 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-studio-paper shadow-[0_12px_32px_rgba(0,0,0,0.55)] backdrop-blur-md transition-colors hover:border-studio-accent lg:inline-flex"
         >
           <span className="tabular-nums text-studio-accent">

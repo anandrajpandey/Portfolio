@@ -125,7 +125,6 @@ export function HeroSection({
               <Magnetic strength={0.24}>
                 <a
                   href="#work"
-                  data-cursor="EXPLORE"
                   className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-studio-paper px-7 py-4 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0A0A0B] transition-colors duration-300 hover:bg-studio-accent hover:text-white"
                 >
                   <RollingText text="Selected Work" />
@@ -138,7 +137,6 @@ export function HeroSection({
                   href={profile.resume}
                   target="_blank"
                   rel="noreferrer"
-                  data-cursor="OPEN ↗"
                   className="group inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#0A0A0B]/70 px-6 py-4 font-mono text-xs uppercase tracking-[0.16em] text-studio-paper backdrop-blur-md transition-colors hover:border-studio-accent hover:bg-[#111115]/90"
                 >
                   <RollingText text="Download Resume" />
@@ -179,7 +177,6 @@ export function HeroSection({
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              data-cursor="OPEN ↗"
               className="transition-colors hover:text-studio-accent"
             >
               GitHub ↗
@@ -189,7 +186,6 @@ export function HeroSection({
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              data-cursor="OPEN ↗"
               className="transition-colors hover:text-studio-accent"
             >
               LinkedIn ↗

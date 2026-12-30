@@ -120,7 +120,6 @@ export function StudioNavbar({
                 href={profile.resume}
                 target="_blank"
                 rel="noreferrer"
-                data-cursor="OPEN ↗"
                 className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-studio-paper transition-colors hover:border-studio-accent hover:bg-studio-accent hover:text-white"
               >
                 <RollingText text="Resume" />
