@@ -44,7 +44,6 @@ export function ContactFooter({
 
       <div className="studio-container relative z-10 pb-12">
         <span className="eyebrow-pill">
-          <span className="h-1.5 w-1.5 rounded-full bg-studio-volt" />
           05 / Start A Conversation
         </span>
 

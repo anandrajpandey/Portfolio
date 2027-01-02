@@ -5,6 +5,7 @@ import {
   Plus_Jakarta_Sans,
   Space_Grotesk,
 } from "next/font/google";
+import { getSiteUrl } from "@/lib/seo/site-url";
 import "./globals.css";
 
 const displayFont = Space_Grotesk({
@@ -36,8 +37,10 @@ const monoFont = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://anandrajpandey.netlify.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Anand Raj Pandey — Cloud & Backend Systems Engineer",
     template: "%s — Anand Raj Pandey",
@@ -56,14 +59,45 @@ export const metadata: Metadata = {
     "Next.js",
     "Cybersecurity",
   ],
-  authors: [{ name: "Anand Raj Pandey" }],
+  authors: [{ name: "Anand Raj Pandey", url: siteUrl }],
   creator: "Anand Raj Pandey",
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/plain": [
+        { url: "/llms.txt", title: "LLMs.txt — AI-Readable Portfolio Index" },
+        {
+          url: "/llms-full.txt",
+          title: "LLMs-Full.txt — Complete Portfolio Dossier",
+        },
+      ],
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Anand Raj Pandey — Cloud & Backend Systems Engineer",
     description:
       "Cloud-native systems, distributed backend APIs, DevOps automation, and security-minded engineering.",
+    url: siteUrl,
+    siteName: "Anand Raj Pandey — Portfolio",
     type: "website",
     locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Anand Raj Pandey — Cloud & Backend Systems Engineer",
+    description:
+      "AWS Certified Developer Associate building cloud-native architectures, distributed backend APIs, AI-driven CI/CD tooling, and secure software.",
   },
 };
 

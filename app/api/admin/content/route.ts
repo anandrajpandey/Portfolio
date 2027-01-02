@@ -54,6 +54,8 @@ export async function PUT(request: Request) {
     revalidatePath("/", "layout");
     revalidatePath("/projects/[slug]", "page");
     revalidatePath("/sitemap.xml");
+    revalidatePath("/llms.txt");
+    revalidatePath("/llms-full.txt");
 
     return NextResponse.json({
       content: saved,

@@ -84,7 +84,6 @@ export function StudioNavbar({
               href="#top"
               className="group inline-flex items-center gap-2.5 font-display text-sm font-semibold uppercase tracking-[0.12em] text-studio-paper"
             >
-              <span className="inline-block h-2 w-2 rounded-full bg-studio-accent transition-transform duration-300 group-hover:scale-125" />
               <RollingText text={profile.shortName} />
             </a>
 
@@ -135,11 +134,6 @@ export function StudioNavbar({
               className="inline-flex h-10 items-center gap-2 rounded-full border border-white/20 bg-studio-surface px-4 font-mono text-[11px] uppercase tracking-[0.16em] text-studio-paper transition-colors hover:border-studio-accent lg:hidden"
             >
               <span>{menuOpen ? "Close" : "Menu"}</span>
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  menuOpen ? "bg-studio-accent" : "bg-studio-volt"
-                }`}
-              />
             </button>
           </div>
         </div>

@@ -288,7 +288,6 @@ export function StackSection({
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
             <span className="eyebrow-pill">
-              <span className="h-1.5 w-1.5 rounded-full bg-studio-accent" />
               03 / Technical Stack
             </span>
             <ParticleTitle
@@ -308,10 +307,6 @@ export function StackSection({
             aria-live="polite"
             className="inline-flex max-w-lg items-center gap-3 rounded-full border border-white/10 bg-[#0E0E12]/90 px-5 py-3 font-mono text-xs backdrop-blur-md"
           >
-            <span className="relative flex h-2 w-2 flex-shrink-0">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-studio-volt opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-studio-volt" />
-            </span>
             <span className="uppercase tracking-wider text-studio-paper">
               {activeTech.name}
             </span>

@@ -48,7 +48,6 @@ export function JourneySection({
         <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div>
             <span className="eyebrow-pill">
-              <span className="h-1.5 w-1.5 rounded-full bg-studio-accent" />
               04 / Experience &amp; Credentials
             </span>
             <ParticleTitle
@@ -105,7 +104,6 @@ export function JourneySection({
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em]">
                     <span className="inline-flex items-center gap-2 rounded-full border border-studio-accent/40 bg-studio-accent/15 px-3 py-0.5 text-studio-amber">
-                      <span className="h-1.5 w-1.5 rounded-full bg-studio-accent" />
                       {certification.period}
                     </span>
                     <span className="text-studio-muted">

@@ -63,7 +63,6 @@ export function WorkShowcase({
         <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div>
             <span className="eyebrow-pill">
-              <span className="h-1.5 w-1.5 rounded-full bg-studio-accent" />
               01 / Selected Work
             </span>
             <ParticleTitle

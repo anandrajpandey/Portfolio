@@ -63,10 +63,6 @@ export function HeroSection({
           className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4"
         >
           <div className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-studio-paper/90 [text-shadow:0_2px_12px_rgba(10,10,11,0.95)]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-studio-volt opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-studio-volt" />
-            </span>
             <span>{profile.availability}</span>
           </div>
 

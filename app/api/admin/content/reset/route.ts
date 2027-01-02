@@ -22,6 +22,8 @@ export async function POST() {
     revalidatePath("/", "layout");
     revalidatePath("/projects/[slug]", "page");
     revalidatePath("/sitemap.xml");
+    revalidatePath("/llms.txt");
+    revalidatePath("/llms-full.txt");
 
     return NextResponse.json({
       content,

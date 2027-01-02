@@ -1,4 +1,6 @@
 import { getPortfolioContent } from "@/lib/cms/storage";
+import { buildHomeJsonLd } from "@/lib/seo/json-ld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Preloader } from "@/components/motion/preloader";
 import { StudioCursor } from "@/components/motion/studio-cursor";
 import { ScrollProgressHud } from "@/components/motion/scroll-progress-hud";
@@ -17,9 +19,11 @@ export const revalidate = 60;
 
 export default async function HomePage() {
   const content = await getPortfolioContent();
+  const structuredData = buildHomeJsonLd(content);
 
   return (
     <div className="relative min-h-screen bg-[#0A0A0B] text-studio-paper">
+      <JsonLd data={structuredData} />
       <Preloader />
       <StudioCursor />
       <StudioNavbar

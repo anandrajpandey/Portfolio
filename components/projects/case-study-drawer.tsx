@@ -89,7 +89,6 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
               <div className="border-b border-white/10 pb-8">
                 {project.highlightBadge ? (
                   <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-studio-accent/40 bg-studio-accent/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-studio-amber">
-                    <span className="h-1.5 w-1.5 rounded-full bg-studio-accent" />
                     {project.highlightBadge}
                   </span>
                 ) : null}

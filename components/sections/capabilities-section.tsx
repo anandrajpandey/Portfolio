@@ -39,7 +39,6 @@ export function CapabilitiesSection({
 
             <div className="relative z-10">
               <span className="eyebrow-pill">
-                <span className="h-1.5 w-1.5 rounded-full bg-studio-accent" />
                 02 / Capabilities
               </span>
 

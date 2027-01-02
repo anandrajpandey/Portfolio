@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { projects } from "@/lib/data/projects";
 import { getPortfolioContent } from "@/lib/cms/storage";
+import { buildProjectJsonLd } from "@/lib/seo/json-ld";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
 import { AmbientAtmosphere } from "@/components/motion/ambient-atmosphere";
 
@@ -27,6 +29,30 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Case Study`,
     description: project.summary,
+    keywords: [...project.stack, project.category, content.profile.name],
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+      types: {
+        "text/plain": [
+          { url: "/llms.txt", title: "LLMs.txt — AI-Readable Portfolio Index" },
+          {
+            url: "/llms-full.txt",
+            title: "LLMs-Full.txt — Complete Portfolio Dossier",
+          },
+        ],
+      },
+    },
+    openGraph: {
+      title: `${project.title} — ${project.subtitle}`,
+      description: project.summary,
+      type: "article",
+      url: `/projects/${project.slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — Case Study`,
+      description: project.summary,
+    },
   };
 }
 
@@ -43,8 +69,11 @@ export default async function ProjectCaseStudyPage({
     notFound();
   }
 
+  const structuredData = buildProjectJsonLd(project, content);
+
   return (
     <div className="relative min-h-screen bg-[#0A0A0B] text-studio-paper">
+      <JsonLd data={structuredData} />
       <AmbientAtmosphere />
 
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0B]/85 backdrop-blur-md">
